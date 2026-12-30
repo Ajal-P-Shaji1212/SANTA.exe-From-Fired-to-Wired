@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTA.exe | From Fired to Wired</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #1b4058, #07121e 75%);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    padding: 15px;
+    border: 4px solid #eac15f;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #122c40, #071522);
+    box-shadow: 0 20px 70px #0009, 0 0 30px #eac15f22;
+    position: relative;
+    overflow: hidden;
+}
+
+.header {
+    text-align: center;
+    padding: 10px;
+}
+
+.header h1 {
+    margin: 5px;
+    font-size: clamp(32px, 7vw, 55px);
+    color: #ffd76a;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #d69d36;
+}
+
+.header p {
+    color: #d9edfa;
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.divider {
+    width: 65%;
+    height: 2px;
+    margin: 15px auto;
+    background: linear-gradient(90deg, transparent, #eac15f, transparent);
+}
+
+.scene {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card {
+    padding: 15px 8px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 8px 20px #0006;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.5;
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: scale(1.06) rotate(0deg);
+}
+
+.fired {
+    background: #ffdce5;
+    color: #a30024;
+    transform: rotate(-5deg);
+}
+
+.bank {
+    background: #ffedc7;
+    color: #a40000;
+    transform: rotate(5deg);
+}
+
+.noodles {
+    background: linear-gradient(135deg, #ffe38a, #eaa52b);
+    color: #75400b;
+    transform: rotate(3deg);
+}
+
+.wallet {
+    background: linear-gradient(135deg, #b8794b, #673819);
+    color: white;
+    transform: rotate(-4deg);
+}
+
+.card h2, .card h3 {
+    margin: 5px 0;
+}
+
+.card hr {
+    border: 0;
+    border-top: 1px solid #c58a91;
+}
+
+.santa-area {
+    text-align: center;
+}
+
+.santa-svg {
+    width: 100%;
+    max-width: 420px;
+    filter: drop-shadow(0 10px 15px #0008);
+    animation: santaFloat 4s ease-in-out infinite;
+}
+
+@keyframes santaFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.terminal {
+    background: #06131b;
+    border: 2px solid #4cf2a1;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 18px auto;
+    max-width: 750px;
+    color: #56f2a5;
+    text-align: center;
+    font-family: Consolas, monospace;
+    font-size: clamp(12px, 2.5vw, 18px);
+    font-weight: bold;
+    box-shadow: 0 0 20px #4cf2a122;
+}
+
+.code-line {
+    color: #ffdf72;
+}
+
+.cursor {
+    animation: blink .8s steps(2) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.tagline {
+    text-align: center;
+    color: #ffda73;
+    font-size: clamp(13px, 3vw, 19px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 15px 5px;
+}
+
+.footer {
+    text-align: center;
+    color: #a6c5d9;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.snow {
+    position: fixed;
+    top: -25px;
+    color: white;
+    z-index: 10;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 8px;
+    }
+    .scene {
+        grid-template-columns: 1fr 1.6fr 1fr;
+        gap: 5px;
+    }
+    .card {
+        padding: 8px 3px;
+        font-size: 10px;
+    }
+    .side {
+        gap: 15px;
+    }
+    .header h1 {
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TITLE -->
+
+<div class="header">
+    <h1>🎅 SANTA.exe</h1>
+    <p>FROM FIRED TO WIRED!</p>
+    <div class="divider"></div>
+</div>
+
+<!-- MAIN SCENE -->
+
+<div class="scene">
+
+<!-- LEFT SIDE -->
+
+<div class="side">
+
+    <div class="card fired">
+        📄 HR NOTICE
+        <h2>FIRED!</h2>
+        Santa Inc. says goodbye!
+        <hr>
+        Pension: ₹0
+        <br>
+        Salary: TERMINATED
+    </div>
+
+    <div class="card noodles">
+        <div style="font-size:35px">🍜</div>
+        <h3>2-MIN NOODLES</h3>
+        Santa's daily dinner!
+        <br>
+        Gourmet? NO!
+    </div>
+
+</div>
+
+<!-- CENTRE SANTA -->
+
+<div class="santa-area">
+
+<svg class="santa-svg"
+viewBox="0 0 420 490"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="coat" x2="0" y2="1">
+    <stop stop-color="#fa354a"/>
+    <stop offset="1" stop-color="#a80022"/>
+</linearGradient>
+
+<linearGradient id="skin" x2="0" y2="1">
+    <stop stop-color="#ffd4a5"/>
+    <stop offset="1" stop-color="#df9368"/>
+</linearGradient>
+
+<linearGradient id="belt" x2="0" y2="1">
+    <stop stop-color="#444"/>
+    <stop offset="1" stop-color="#171717"/>
+</linearGradient>
+
+<linearGradient id="gold" x2="1" y2="1">
+    <stop stop-color="#fff3a5"/>
+    <stop offset="1" stop-color="#c58b21"/>
+</linearGradient>
+
+</defs>
+
+<!-- SHADOW -->
+
+<ellipse cx="210" cy="465" rx="135" ry="12"
+fill="#000" opacity=".4"/>
+
+<!-- BODY -->
+
+<path d="M85 340
+Q90 280 145 275
+L275 275
+Q335 290 340 365
+L355 465
+L65 465Z"
+fill="url(#coat)" stroke="#851020" stroke-width="4"/>
+
+<!-- BODY FUR -->
+
+<path d="M145 285 L145 465 L170 465
+L170 300Z" fill="white"/>
+
+<path d="M275 285 L275 465 L250 465
+L250 300Z" fill="white"/>
+
+<!-- BELT -->
+
+<rect x="72" y="390" width="276" height="33"
+rx="5" fill="url(#belt)"/>
+
+<rect x="184" y="382" width="52" height="50"
+rx="7" fill="url(#gold)" stroke="#976414"
+stroke-width="4"/>
+
+<rect x="197" y="394" width="26" height="26"
+fill="none" stroke="#94600e" stroke-width="4"/>
+
+<!-- NECK -->
+
+<rect x="176" y="250" width="68" height="55"
+rx="20" fill="url(#skin)"/>
+
+<!-- FACE -->
+
+<ellipse cx="210" cy="185" rx="100" ry="105"
+fill="url(#skin)" stroke="#b16a49" stroke-width="3"/>
+
+<!-- EARS -->
+
+<ellipse cx="111" cy="190" rx="17" ry="27"
+fill="#eaa17e"/>
+
+<ellipse cx="309" cy="190" rx="17" ry="27"
+fill="#eaa17e"/>
+
+<!-- HAT -->
+
+<path d="M112 132
+Q125 15 250 55
+Q290 65 315 133
+Q210 105 112 150Z"
+fill="url(#coat)" stroke="#8e1020" stroke-width="3"/>
+
+<!-- HAT WHITE FUR -->
+
+<path d="M110 135 Q210 100 313 135"
+fill="none" stroke="white"
+stroke-width="23" stroke-linecap="round"/>
+
+<!-- HAT POM POM -->
+
+<circle cx="300" cy="78" r="24" fill="white"/>
+
+<!-- EYEBROWS -->
+
+<path d="M145 150 Q165 132 185 151"
+fill="none" stroke="white" stroke-width="13"
+stroke-linecap="round"/>
+
+<path d="M235 151 Q255 132 275 150"
+fill="none" stroke="white" stroke-width="13"
+stroke-linecap="round"/>
+
+<!-- EYES -->
+
+<ellipse cx="165" cy="174" rx="8" ry="11" fill="#29201c"/>
+<ellipse cx="255" cy="174" rx="8" ry="11" fill="#29201c"/>
+
+<circle cx="168" cy="171" r="3" fill="white"/>
+<circle cx="258" cy="171" r="3" fill="white"/>
+
+<!-- CHEEKS -->
+
+<ellipse cx="132" cy="211" rx="20" ry="10"
+fill="#ed8a86" opacity=".65"/>
+
+<ellipse cx="288" cy="211" rx="20" ry="10"
+fill="#ed8a86" opacity=".65"/>
+
+<!-- NOSE -->
+
+<ellipse cx="210" cy="204" rx="22" ry="17"
+fill="#e88978"/>
+
+<!-- MOUSTACHE -->
+
+<path d="M205 222
+Q155 190 120 222
+Q100 255 160 270
+Q185 264 205 244Z"
+fill="white" stroke="#ddd" stroke-width="2"/>
+
+<path d="M215 222
+Q265 190 300 222
+Q320 255 260 270
+Q235 264 215 244Z"
+fill="white" stroke="#ddd" stroke-width="2"/>
+
+<!-- BEARD -->
+
+<path d="M115 246
+Q105 320 165 330
+Q210 355 255 330
+Q315 320 305 246
+Q275 285 210 285
+Q145 285 115 246Z"
+fill="white" stroke="#ddd" stroke-width="3"/>
+
+<!-- BEARD DETAILS -->
+
+<path d="M160 295 Q180 320 170 335
+M210 300 Q220 330 210 342
+M255 295 Q240 320 250 335"
+stroke="#ddd" stroke-width="3" fill="none"/>
+
+<!-- SMILE -->
+
+<path d="M190 266 Q210 280 230 266"
+stroke="#9e5045" stroke-width="3" fill="none"/>
+
+<!-- LEFT ARM -->
+
+<path d="M112 315 Q45 335 70 405"
+stroke="#cf1b32" stroke-width="38"
+fill="none" stroke-linecap="round"/>
+
+<!-- RIGHT ARM -->
+
+<path d="M305 315 Q375 330 345 405"
+stroke="#cf1b32" stroke-width="38"
+fill="none" stroke-linecap="round"/>
+
+<!-- GLOVES -->
+
+<circle cx="70" cy="410" r="22" fill="white"/>
+<circle cx="345" cy="410" r="22" fill="white"/>
+
+<!-- LAPTOP -->
+
+<rect x="105" y="365" width="210" height="115"
+rx="12" fill="#202b39" stroke="#b8d4e5"
+stroke-width="5"/>
+
+<rect x="117" y="377" width="186" height="88"
+rx="5" fill="#06151d"/>
+
+<text x="210" y="401" text-anchor="middle"
+font-size="13" fill="#56f2a5"
+font-family="monospace">
+while(true) {
+</text>
+
+<text x="210" y="423" text-anchor="middle"
+font-size="13" fill="#ffdc65"
+font-family="monospace">
+Christmas++;
+</text>
+
+<text x="210" y="445" text-anchor="middle"
+font-size="13" fill="#56f2a5"
+font-family="monospace">
+}
+</text>
+
+<rect x="160" y="481" width="100" height="6"
+rx="3" fill="#9bb2c3"/>
+
+</svg>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="side">
+
+    <div class="card bank">
+        🏦 BANK NOTICE
+        <h3>REPOSSESSED!</h3>
+        Sleigh taken away!
+        <hr>
+        EMI: UNPAID
+    </div>
+
+    <div class="card wallet">
+        <div style="font-size:35px">👛</div>
+        <h3>₹ 0.00</h3>
+        BROKE!
+        <br>
+        No money left!
+    </div>
+
+</div>
+
+</div>
+
+<!-- PROGRAMMING TERMINAL -->
+
+<div class="terminal">
+
+    <div>root@santa:~$ coding_christmas.exe</div>
+
+    <br>
+
+    <span>while(true) {</span><br>
+    <span class="code-line">&nbsp;&nbsp;Christmas++;</span><br>
+    <span class="code-line">&nbsp;&nbsp;Hope = true;</span><br>
+    <span>}</span><span class="cursor"> █</span>
+
+</div>
+
+<!-- ERROR MESSAGE -->
+
+<div class="terminal">
+    ⚠ ERROR 404: CHRISTMAS FUNDING NOT FOUND
+</div>
+
+<!-- FINAL MESSAGE -->
+
+<div class="tagline">
+    WHO NEEDS CORPORATE FUNDING?<br>
+    I'M GOING INDIE! 🚀
+</div>
+
+<div class="divider"></div>
+
+<div class="footer">
+    SANTA 2.0 | SELF-EMPLOYED | CHRISTMAS REBOOTED
+</div>
+
+</div>
+
+<!-- SNOW ANIMATION -->
+
+<script>
+
+for (let i = 0; i < 45; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 9) + "s";
+
+    snow.style.animationDelay =
+        (Math.random() * 8) + "s";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
